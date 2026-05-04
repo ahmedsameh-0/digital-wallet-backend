@@ -17,9 +17,9 @@ The system allows users to:
 
 ## 🧩 System Architecture
 
-- 🎨 **Frontend (Angular):** https://github.com/ahmedsameh-0/digital-wallet-backend
-- 🟢 **Backend:** Spring Boot
-- 🔗 **API:** RESTful APIs
+- 🎨 **Frontend (Angular):** https://github.com/ahmedsameh-0/digital-wallet-backend  
+- 🟢 **Backend:** Spring Boot  
+- 🔗 **API:** RESTful APIs  
 
 ---
 
@@ -54,30 +54,41 @@ The system allows users to:
 
 ---
 
+### ⚙️ Security & Performance
+- Distributed **Rate Limiting** using **Bucket4j** and **Redis**
+- Protects APIs from abuse and excessive requests
+- Ensures fair usage with per-user/IP throttling
+- Maintains system stability under high traffic load
+
+---
+
 ### ⚙️ Settings
 - Logout functionality
+
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** Angular
-- **Backend:** Spring Boot
-- **Database:** MySQL
-- **API:** RESTful APIs
+- **Frontend:** Angular  
+- **Backend:** Spring Boot  
+- **Database:** MySQL  
+- **API:** RESTful APIs  
+- **Caching & Rate Limiting:** Redis, Bucket4j  
 
 ---
 
 ## 💡 Key Highlights
 
-- Simple and intuitive wallet experience
-- Dashboard with useful financial insights
-- Multiple transfer methods (Card / Phone / Email)
-- Email notifications for user activity
+- Simple and intuitive wallet experience  
+- Dashboard with useful financial insights  
+- Multiple transfer methods (Card / Phone / Email)  
+- Email notifications for user activity  
+- Robust API protection using distributed rate limiting  
 
 ---
 
 ## 🚀 Future Improvements
 
-- Advanced transaction filtering & search
-- Improved analytics and reporting
+- Advanced transaction filtering & search  
+- Improved analytics and reporting  
 - Performance optimizations  
