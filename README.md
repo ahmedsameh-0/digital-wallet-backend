@@ -1,94 +1,180 @@
-# 💳 Digital Wallet System
+# Digital Wallet System
 
-A full-stack **Digital Wallet** application that enables users to send, receive, and track money transfers, with a clean dashboard for monitoring financial activity.
-
----
-
-## 🚀 Overview
-
-The system allows users to:
-
-- Send and receive money easily and quickly
-- Track all transactions
-- View financial insights through a dashboard
-- Access complete transaction history
+A production-ready digital wallet platform built with **Spring Boot** and **Angular** for secure, reliable, and scalable money transfers. The backend implements enterprise-grade patterns such as **idempotency**, **pessimistic locking**, **distributed rate limiting**, and **transactional consistency** to ensure data integrity under concurrent workloads.
 
 ---
 
-## 🧩 System Architecture
+# Overview
 
-- 🎨 **Frontend (Angular):** https://github.com/ahmedsameh-0/digital-wallet-backend  
-- 🟢 **Backend:** Spring Boot  
-- 🔗 **API:** RESTful APIs  
+The system enables users to transfer money securely using multiple identifiers while preventing duplicate transactions and maintaining consistency across financial operations.
 
----
+Core capabilities include:
 
-## ✨ Features
-
-### 🔐 Authentication
-- Secure Login / Logout
-
----
-
-### 💸 Transactions
-- Send money using:
-    - Card Number
-    - Mobile Number
-    - Platform Email
-- Receive transfers
-- Email notifications for transactions
+* Secure authentication
+* Wallet-to-wallet transfers
+* Transaction history
+* Financial dashboard
+* Email notifications
+* Distributed rate limiting
+* Idempotent payment processing
+* Concurrency-safe balance updates
 
 ---
 
-### 📊 Dashboard
-- Total Balance Overview
-- Monthly Transfers Summary
-- Monthly Expenses
-- Latest 5 Transactions
+# Architecture
+
+```
+Angular Client
+      │
+ REST API
+      │
+Spring Boot
+      │
+├── Authentication
+├── Wallet Service
+├── Transaction Service
+├── Idempotency Layer
+├── Rate Limiter
+├── Notification Service
+      │
+ MySQL
+      │
+ Redis
+```
 
 ---
 
-### 📜 Transactions History
-- View all transactions
-- Detailed transaction records
+# Core Features
+
+## Authentication
+
+* Stateless authentication using JWT (RS256)
+* RSA public/private key cryptography for token signing and verification
+* Secure authentication flow with asymmetric encryption
+* Protected REST APIs using Spring Security
+
+## Wallet Transactions
+
+* Transfer money using:
+
+  * Card Number
+  * Mobile Number
+  * Registered Email
+* Balance validation
+* Transaction history
+* Email notifications
+
+## Dashboard
+
+* Current balance
+* Monthly income
+* Monthly expenses
+* Recent transactions
+
+## Transaction History
+
+* Complete transaction records
+* Detailed transfer information
+* Chronological activity log
 
 ---
 
-### ⚙️ Security & Performance
-- Distributed **Rate Limiting** using **Bucket4j** and **Redis**
-- Protects APIs from abuse and excessive requests
-- Ensures fair usage with per-user/IP throttling
-- Maintains system stability under high traffic load
+# Reliability
+
+## Idempotency
+
+Money transfer requests support **Idempotency Keys** to guarantee that the same request is processed only once, preventing duplicate transfers caused by retries, network failures, or client-side resubmissions.
+
+## Pessimistic Locking
+
+Critical balance updates use **Pessimistic Locking** to ensure consistency during concurrent transactions, preventing race conditions and double spending.
+
+## Distributed Rate Limiting
+
+API traffic is controlled using **Bucket4j** with **Redis**, providing:
+
+* Per-IP throttling
+* Protection against abuse
+* Stable behavior under high traffic
 
 ---
 
-### ⚙️ Settings
-- Logout functionality
+# Security
+
+* Spring Security
+* JWT Authentication
+* Password encryption
+* Input validation
+* Rate limiting
+* Idempotency protection
+* Pessimistic locking
+* Transactional consistency
 
 ---
 
-## 🛠️ Tech Stack
+# Technology Stack
 
-- **Frontend:** Angular  
-- **Backend:** Spring Boot  
-- **Database:** MySQL  
-- **API:** RESTful APIs  
-- **Caching & Rate Limiting:** Redis, Bucket4j  
-
----
-
-## 💡 Key Highlights
-
-- Simple and intuitive wallet experience  
-- Dashboard with useful financial insights  
-- Multiple transfer methods (Card / Phone / Email)  
-- Email notifications for user activity  
-- Robust API protection using distributed rate limiting  
+| Layer         | Technology               |
+| ------------- | ------------------------ |
+| Frontend      | Angular                  |
+| Backend       | Spring Boot              |
+| Security      | Spring Security, RSA JWT |
+| Database      | MySQL                    |
+| ORM           | Spring Data JPA          |
+| Cache         | Redis                    |
+| Rate Limiting | Bucket4j                 |
+| Email         | Spring Mail              |
+| Build Tool    | Maven                    |
 
 ---
 
-## 🚀 Future Improvements
+# Request Lifecycle
 
-- Advanced transaction filtering & search  
-- Improved analytics and reporting  
-- Performance optimizations  
+```
+Client Request
+      │
+Authentication
+      │
+Rate Limiter
+      │
+Idempotency Validation
+      │
+Start Database Transaction
+      │
+Acquire Pessimistic Lock
+      │
+Validate Balance
+      │
+Execute Transfer
+      │
+Persist Transaction
+      │
+Commit Transaction
+      │
+Send Notification
+```
+
+---
+
+# Production Considerations
+
+* ACID-compliant financial transactions
+* Exactly-once request processing through idempotency
+* Concurrency-safe balance updates
+* Distributed API rate limiting
+* Stateless authentication
+* Horizontal scalability
+* Fault-tolerant request handling
+
+---
+
+# Future Enhancements
+
+* Apache Kafka for asynchronous event processing
+* Outbox Pattern
+* OpenTelemetry distributed tracing
+* Prometheus and Grafana monitoring
+* Docker & Kubernetes deployment
+* GitHub Actions CI/CD
+* Fraud detection
+* Multi-currency wallet support
