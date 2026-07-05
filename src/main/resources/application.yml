@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/digital_wallet
+    username: root
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+# JWT Configuration
+rsa:
+  private-key: classpath:certs/private.pem
+  public-key: classpath:certs/public.pem
+# RateLimit Configuration
+rate-limit:
+  allow-requests: 30
