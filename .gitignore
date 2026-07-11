@@ -34,6 +34,7 @@ build/
 
 ### Others ###
 /mail/
-src/main/resources/certs/
+src/main/resources/certs/**
 src/main/resources/template/
 src/main/resources/assets/
+src/main/resources/application-prod.yml
