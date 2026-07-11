@@ -18,7 +18,7 @@ SHOW_SQL: true
 
 # MAIL CONFIG
 
-EMAIL_SENDER_MAIL: dev.ahmedsameh76@gmail.com
+EMAIL_SENDER_MAIL:
 EMAIL_SENDER_NAME: Ahmed Sameh
 EMAIL_HOST: smtp.gmail.com
 EMAIL_PORT: 587
