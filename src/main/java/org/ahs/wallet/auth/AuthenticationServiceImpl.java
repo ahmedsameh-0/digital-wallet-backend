@@ -1,4 +1,4 @@
-package org.ahs.wallet.auth.service;
+package org.ahs.wallet.auth;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -7,8 +7,6 @@ import org.ahs.wallet.account.Account;
 import org.ahs.wallet.exception.ConflictException;
 import org.ahs.wallet.account.AccountMapper;
 import org.ahs.wallet.account.AccountRequest;
-import org.ahs.wallet.auth.model.AuthenticationRequest;
-import org.ahs.wallet.auth.model.AuthenticationResponse;
 import org.ahs.wallet.security.service.JWTService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -29,6 +27,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final JWTService jwtService;
     private final AccountMapper accountMapper;
     private final PasswordEncoder passwordEncoder;
+
     @Override
     public AuthenticationResponse authenticate(AuthenticationRequest authenticationRequest) {
         log.info("user wants to login with this credentials {}", authenticationRequest);
@@ -61,7 +60,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         userAccount.setPassword(passwordEncoder.encode(userAccount.getPassword()));
         log.info("This is UserAccount {}", userAccount);
 
-        if(accountRepository.findByEmail(accountRequest.getEmail()).isPresent()){
+        if (accountRepository.findByEmail(accountRequest.getEmail()).isPresent()) {
             log.error("this Account already exist");
             throw new ConflictException("this Account already exist");
         }

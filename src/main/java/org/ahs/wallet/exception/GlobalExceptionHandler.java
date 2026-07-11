@@ -11,24 +11,24 @@ import java.util.Date;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(RecordNotFoundException.class)
-    public ResponseEntity<ErrorDetails> handleRecordNotFoundException(RecordNotFoundException e){
-        ErrorDetails errorDetails = new ErrorDetails(
+    public ResponseEntity<ErrorResponse> handleRecordNotFoundException(RecordNotFoundException e){
+        ErrorResponse errorResponse = new ErrorResponse(
                 e.getMessage(),
                 HttpStatus.NOT_FOUND.value(),
                 new Date()
         );
 
-        return new ResponseEntity<>(errorDetails, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(ConflictException.class)
-    public ResponseEntity<ErrorDetails> handleConflictException(ConflictException e){
-        ErrorDetails errorDetails = new ErrorDetails(
+    public ResponseEntity<ErrorResponse> handleConflictException(ConflictException e){
+        ErrorResponse errorResponse = new ErrorResponse(
                 e.getMessage(),
                 HttpStatus.CONFLICT.value(),
                 new Date()
         );
 
-        return new ResponseEntity<>(errorDetails, HttpStatus.CONFLICT);
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
     }
 }

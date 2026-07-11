@@ -20,26 +20,24 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
-    @Column(unique = true, nullable = false)
-    @Size(min = 16, max = 16, message = "card number must be 16 characters long")
-    private String cardNumber;
-
-    @NotBlank(message = "Please provide a name")
     @Column(nullable = false)
     private String name;
 
     @Column(unique = true, nullable = false)
-    @Email(message = "Please provide a valid email address")
     private String email;
 
     @Column(nullable = false)
-    @Size(min = 8, message = "Password must be at least 8 characters long")
     private String password;
 
-    @PositiveOrZero(message = "balance must be positive or zero")
+    @Column(name = "card_number", unique = true, nullable = false)
+    private String cardNumber;
+
+    @Column(name = "phone_number",unique = true, nullable = false)
+    private String phoneNumber;
+
+    @Column(nullable = false)
     private BigDecimal balance;
 
     @OneToMany(mappedBy = "account")
     private List<Transaction> transactions;
-
 }

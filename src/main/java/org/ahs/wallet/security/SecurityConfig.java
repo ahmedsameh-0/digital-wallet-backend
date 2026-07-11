@@ -32,9 +32,11 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     private final RsaKeyProperties rsaKeys;
-    private static final String[] ALLOW_ENDPOINTS = {"bank/auth/**",
-            "/bank/transaction/**",
-            "/swagger-ui/**", "/v3/api-docs/**"};
+    private static final String[] ALLOW_ENDPOINTS = {
+            "/api/v1/auth/**",
+            "/swagger-ui/**",
+            "/v3/api-docs/**"
+    };
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {

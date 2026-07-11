@@ -1,20 +1,84 @@
 spring:
+  profiles:
+    active: { $ACTIVE_PROFILE:dev }
+
+  # Data Source Configuration
   datasource:
-    url: jdbc:mysql://localhost:3306/digital_wallet
-    username: root
-    password:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  # JPA Configuration
   jpa:
     hibernate:
-      ddl-auto: update
-    show-sql: true
+      ddl-auto: ${DDL_AUTO:create-drop}
+    show-sql: ${SHOW_SQL:true}
+    properties:
+      hibernate:
+        jpa:
+          time_zone: UTC
+
+  # Redis Configuration
   data:
     redis:
-      host: localhost
-      port: 6379
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  # MAIL Configuration
+  mail:
+    host: ${EMAIL_HOST}
+    port: ${EMAIL_PORT}
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+    default-encoding: 'UTF-8'
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+# Prometheus Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: # ِAllow endpoints, not recommended open all in prod
+          - info
+          - health
+          - prometheus
+  dynatrace:
+    metrics:
+      export:
+        enabled: true
+  metrics:
+    enable:
+      all:
+        true
+
+  # For get all requests time for check avg from users like P90
+    distribution:
+      percentiles-histogram:
+        true
+
+  # For prometheus understand the metrics
+  appoptics:
+    metrics:
+      export:
+        enabled: true
+        step: 5s # Check every 5s for real-time data
+
+
 # JWT Configuration
 rsa:
-  private-key: classpath:certs/private.pem
-  public-key: classpath:certs/public.pem
-# RateLimit Configuration
+  private-key: { $PUBLIC_KEY }
+  public-key: { $PRIVATE_KEY }
+
+# Rate Limiter Configuration
 rate-limit:
-  allow-requests: 30
+  allow-requests: { $ALLOW_REQUESTS:30 }
+
+# Email Sent Configuration
+email:
+  mail-sender: ${EMAIL_SENDER_MAIL}

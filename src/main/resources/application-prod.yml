@@ -1,0 +1,40 @@
+# CORE CONFIG
+
+ACTIVE_PROFILE: prod
+SERVER_PORT: 8080
+
+# DATABASE CONFIG
+
+DB_HOST: localhost
+DB_PORT: 3306
+DB_DATABASE: digital_wallet
+DB_USERNAME: root
+DB_PASSWORD:
+
+# JPA CONFIG
+
+DDL_AUTO: update
+SHOW_SQL: true
+
+# MAIL CONFIG
+
+EMAIL_SENDER_MAIL: dev.ahmedsameh76@gmail.com
+EMAIL_SENDER_NAME: Ahmed Sameh
+EMAIL_HOST:
+EMAIL_PORT:
+EMAIL_USERNAME:
+EMAIL_PASSWORD:
+
+# REDIS CONFIG
+
+REDIS_HOST: localhost
+REDIS_PORT: 6379
+
+# RATE LIMITER CONFIG
+
+ALLOW_REQUESTS: 30
+
+# JWT CONFIG
+
+PUBLIC_KEY: classpath:certs/public.pem
+PRIVATE_KEY: classpath:certs/private.pem

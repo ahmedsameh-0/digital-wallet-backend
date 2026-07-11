@@ -3,14 +3,19 @@ package org.ahs.wallet.account;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.ahs.wallet.exception.RecordNotFoundException;
+import org.ahs.wallet.transaction.Transaction;
 import org.ahs.wallet.transaction.TransactionMapper;
+import org.ahs.wallet.transaction.TransactionRepository;
 import org.ahs.wallet.transaction.TransactionResponse;
-import org.ahs.wallet.common.SecurityUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +23,7 @@ import java.util.stream.Collectors;
 public class AccountServiceImpl implements AccountService {
 
     private final AccountRepository accountRepository;
+    private final TransactionRepository transactionRepository;
     private final TransactionMapper transactionMapper;
 
     @Override
@@ -29,18 +35,19 @@ public class AccountServiceImpl implements AccountService {
     }
 
     @Override
-    public List<TransactionResponse> getTransactions() {
+    public Page<TransactionResponse> getTransactions(int pageNum, int pageSize, boolean isDesc, String sortBy, String search) {
         Account currentAccount = getCurrentAccount();
-        List<TransactionResponse> transactionResponses = currentAccount.getTransactions()
-                .stream()
-                .map(transactionMapper::toDTO)
-                .collect(Collectors.toList());
+        Sort sort = isDesc
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
 
-        if (transactionResponses.isEmpty()) {
-            log.error("There is no Transactions for this user with Email {}", currentAccount);
-            throw new RuntimeException("No transactions for this user");
+        Pageable pageable = PageRequest.of(pageNum, pageSize, sort);
+        Page<Transaction> transactions = transactionRepository.findAll(pageable);
+        if (transactions.isEmpty()) {
+            log.error("There are no transactions for user {}", currentAccount.getEmail());
+            throw new RuntimeException("No transactions found");
         }
-        return transactionResponses;
+        return transactions.map(transactionMapper::toDTO);
     }
 
     @Override
@@ -48,14 +55,20 @@ public class AccountServiceImpl implements AccountService {
         return getCurrentAccount();
     }
 
-    private Account getCurrentAccount() {
-        String currentUserEmail = SecurityUtils.getCurrentUserEmail();
-        Account currentAccount = accountRepository.findByEmail(currentUserEmail)
-                .orElseThrow(() -> {
-                    log.error("Account with Email {}, doesn't Exist", currentUserEmail);
-                    return new RecordNotFoundException("Account with Email " + currentUserEmail + "doesn't Exist");
-                });
+    @Override
+    public Account getCurrentAccount() {
+        String currentUserEmail = getCurrentUserEmail();
+        Account currentAccount = accountRepository.findByEmail(currentUserEmail).orElseThrow(() -> {
+            log.error("Account with Email {}, doesn't Exist", currentUserEmail);
+            return new RecordNotFoundException("Account with Email " + currentUserEmail + "doesn't Exist");
+        });
         log.info("This is current account {}", currentAccount);
         return currentAccount;
+    }
+
+    @Override
+    public String getCurrentUserEmail() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication.getName();
     }
 }

@@ -10,9 +10,8 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 public class TransactionResponse {
-    private Long id;
+    private String id;
     private BigDecimal amount;
     private Instant createdAt;
-    private TransactionStatus transactionStatus;
     private TransactionType transactionType;
 }

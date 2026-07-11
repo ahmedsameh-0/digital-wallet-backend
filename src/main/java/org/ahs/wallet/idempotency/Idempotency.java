@@ -1,8 +1,14 @@
 package org.ahs.wallet.idempotency;
 
 import jakarta.persistence.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
+@Builder
+@Getter
+@Setter
 @Table(name = "idempotency_records")
 public class Idempotency {
     @Id

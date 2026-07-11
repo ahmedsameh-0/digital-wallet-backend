@@ -1,4 +1,4 @@
-package org.ahs.wallet.auth.model;
+package org.ahs.wallet.auth;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class AuthenticationResponse {
-    private Long id;
+    private String id;
     private String token;
     private String name;
     private String email;

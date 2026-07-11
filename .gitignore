@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Others ###
+/mail/
+src/main/resources/certs/
+src/main/resources/template/
+src/main/resources/assets/

@@ -14,7 +14,7 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @PostMapping("transfer")
-    public ResponseEntity<?> transfer(@Valid @RequestBody TransactionRequest transactionRequest){
-        return new ResponseEntity<>(transactionService.transfer(transactionRequest), HttpStatus.ACCEPTED);
+    public ResponseEntity<?> transfer(@Valid @RequestBody TransactionRequest transactionRequest) throws Exception {
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(transactionService.transfer(transactionRequest));
     }
 }
